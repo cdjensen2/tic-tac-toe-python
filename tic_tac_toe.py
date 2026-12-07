@@ -1,3 +1,23 @@
+# AI DEVELOPMENT LOG
+#
+# Copilot Prompt 1: Help me create a simple tic tac toe game between two people in python, no added features or anything beyond the game yet
+#
+# Copilot Prompt 2: Help me add a play again feature
+#
+# Copilot Prompt 3: Help me add a bot feature so you can choose between playing against other individuals or against a bot
+#
+# Copilot Prompt 4: Help me add a quit feature to close the game entirely
+#
+# Copilot Prompt 5: Help me fix this code so that when I reset, it stays in menu just resets the scores.
+#
+# One problem or bug I encountered: When adding the reset to the scores, it took me out of the menu which meant you couldn't quit or see that the scores reset
+#
+# How I fixed it: I added a loop inside of the game loop to send you back to the menu after resetting.
+#
+# One change I made myself without Copilot: I added a score tracker that you can reset so if you're playing against someone you can see how many games you've won comparably to the person you're playing against
+#
+# One feature of my project that I am most proud of: Being able to play a bot. When coming into this project I knew I wanted to make a bot feature, but couldn't think of how I might be able to do that. Then I found out about minimax which is what I use for my bot.
+
 """Tic-Tac-Toe in the terminal.
 
 Play against a friend (2 players) or against the computer.
