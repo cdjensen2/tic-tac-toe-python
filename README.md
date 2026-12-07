@@ -8,19 +8,25 @@ A simple Tic-Tac-Toe game written in Python that runs in the terminal.
 - Play against the computer, which uses the minimax algorithm and never loses
 - Choose to play as X (first) or O
 - Input checking for invalid or taken squares
-- Scoreboard (X wins, O wins, ties) saved to `scores.json`, so it carries over between runs
+- Scoreboard (X wins, O wins, ties) that keeps counting game after game until you reset it
+- Scores are saved to `scores.json`, so they carry over even if you close the game
+- Menu after every game:
+  1. Play again
+  2. Reset scoreboard (sets all scores back to 0)
+  3. Change game mode
+  4. Quit
 
 ## Python Concepts Used
 
 | Requirement | Where it's used |
 |---|---|
-| User input | `input()` for the game mode, X/O choice, squares, and play again |
+| User input | `input()` for the game mode, X/O choice, squares, and the after-game menu |
 | `if` / `elif` / `else` decisions | Checking moves, winners, ties, and game mode |
 | Loops | Main game loop, replay loop, and input-retry loops |
-| At least 3 functions | `print_board`, `winner`, `computer_move`, `human_move`, `play_game`, `load_scores`, `save_scores`, and more |
+| At least 3 functions | `print_board`, `winner`, `computer_move`, `human_move`, `play_game`, `load_scores`, `save_scores`, `reset_scores`, `after_game_menu`, and more |
 | List or dictionary | The board is a list of 9 squares; the scoreboard is a dictionary |
 | Reading/writing a file | The scoreboard is read from and saved to `scores.json` |
-| Input validation / error handling | Rejects non-numbers, out-of-range and taken squares; `try`/`except` around file reading and writing |
+| Input validation / error handling | Rejects non-numbers, out-of-range and taken squares, and invalid menu choices; `try`/`except` around file reading and writing |
 
 ## How to Run
 

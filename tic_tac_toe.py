@@ -126,7 +126,7 @@ def human_move(board, player):
 
 
 def choose_mode():
-    print("Welcome to Tic-Tac-Toe!")
+    print("Game modes:")
     print("  1) Two players")
     print("  2) Play against the computer")
     while True:
@@ -168,7 +168,30 @@ def play_game(mode):
         current = "O" if current == "X" else "X"
 
 
+def reset_scores():
+    """Set every score back to zero and save it."""
+    scores = {"X": 0, "O": 0, "Ties": 0}
+    save_scores(scores)
+    print("Scoreboard has been reset.")
+    return scores
+
+
+def after_game_menu():
+    """Ask what to do next and return the choice ('1'-'4')."""
+    print("What next?")
+    print("  1) Play again")
+    print("  2) Reset scoreboard")
+    print("  3) Change game mode")
+    print("  4) Quit")
+    while True:
+        choice = input("Choose 1-4: ").strip()
+        if choice in ("1", "2", "3", "4"):
+            return choice
+        print("Please type 1, 2, 3, or 4.")
+
+
 def main():
+    print("Welcome to Tic-Tac-Toe!")
     scores = load_scores()
     print_scores(scores)
     mode = choose_mode()
@@ -181,10 +204,19 @@ def main():
         save_scores(scores)
         print_scores(scores)
 
-        again = input("Play again? (y/n): ").strip().lower()
-        while again not in ("y", "n"):
-            again = input("Please type y or n: ").strip().lower()
-        if again == "n":
+        # Keep showing the menu until the player starts a new game or quits.
+        while True:
+            choice = after_game_menu()
+            if choice == "2":
+                scores = reset_scores()
+                print_scores(scores)
+            elif choice == "3":
+                mode = choose_mode()
+                break
+            else:
+                break
+
+        if choice == "4":
             print("Thanks for playing!")
             break
 
